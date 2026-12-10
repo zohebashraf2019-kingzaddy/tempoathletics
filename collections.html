@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Collections | TEMPO</title>
+  <meta name="description" content="TEMPO collections: Men's Performance, Women's Performance and The TEMPO Collection.">
+  <meta name="theme-color" content="#ffffff">
+  
+  <meta property="og:site_name" content="TEMPO">
+  <meta property="og:title" content="Collections | TEMPO">
+  <meta property="og:description" content="TEMPO collections: Men's Performance, Women's Performance and The TEMPO Collection.">
+  <meta property="og:image" content="assets/lookbook/drop-01-lookbook.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logos/tempo-runner-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..100,700..900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="collections">
+<main id="main" class="page"><div class="wrap">
+  <header class="page-head"><span class="eyebrow">Collections</span><h1 class="display">Collections</h1></header>
+  <div class="collections" data-collections></div>
+  <div class="block-head" style="margin-top:80px"><div><span class="eyebrow">Sets</span><h2 class="h2">Shop the look</h2></div></div>
+  <div class="grid" data-sets></div>
+</div></main>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("catalog:ready", (e) => {
+  const c = e.detail;
+  document.querySelector("[data-collections]").innerHTML = c.collections.map((x) => `<a class="coll" href="shop.html?c=${x.filter}"><img src="${x.image}" alt="" loading="lazy"><div class="txt"><h3 class="display">${Tempo.esc(x.name)}</h3><p>${Tempo.esc(x.blurb)}</p><span class="go">Shop now</span></div></a>`).join("");
+  document.querySelector("[data-sets]").innerHTML = c.looks.map((l) => `<a class="card" href="index.html#look-title" style="text-decoration:none"><span class="card-media"><img class="main" src="${l.image}" alt="" style="inset:0;width:100%;height:100%;object-fit:cover"></span><div class="card-info"><span style="font:600 15px var(--f-head)">${Tempo.esc(l.name)}</span><span class="p">${Tempo.money(l.items.reduce((s, [p]) => s + Tempo.product(p).price, 0))}</span></div><p style="margin:6px 0 0;font-size:14px;color:var(--mute)">${Tempo.esc(l.blurb)}</p></a>`).join("");
+});
+</script>
+</body>
+</html>

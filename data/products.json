@@ -1,21 +1,138 @@
 {
+  "_readme": "Edit prices, stock, copy and colorways here. Prices are what Stripe charges (the server reads this file). Stock is per color and size: 0 = sold out, 1-3 shows 'Only X left'. Everything marked demo should be approved by the brand owner before launch.",
   "currency": "usd",
   "freeShippingThreshold": 100,
   "flatShipping": 7,
+  "lowStockAt": 3,
+  "rack": [
+    [
+      "motion-jersey",
+      "obsidian-black"
+    ],
+    [
+      "star-tank",
+      "arctic-white"
+    ],
+    [
+      "eclipse-crop",
+      "obsidian-black"
+    ],
+    [
+      "motion-jersey",
+      "arctic-white"
+    ],
+    [
+      "form-shorts",
+      "obsidian-black"
+    ],
+    [
+      "star-tank",
+      "obsidian-black"
+    ],
+    [
+      "stride-short",
+      "obsidian-black"
+    ],
+    [
+      "catch-up-short",
+      "arctic-white"
+    ]
+  ],
+  "collections": [
+    {
+      "id": "mens-performance",
+      "name": "Men's Performance",
+      "blurb": "Raglan jerseys, sleeveless tanks and split shorts made for the full arm swing.",
+      "image": "assets/lookbook/mens-front.jpg",
+      "filter": "men"
+    },
+    {
+      "id": "womens-performance",
+      "name": "Women's Performance",
+      "blurb": "The Eclipse Crop and Form Shorts, cut close for training and made to be seen.",
+      "image": "assets/lookbook/womens-front.jpg",
+      "filter": "women"
+    },
+    {
+      "id": "the-tempo-collection",
+      "name": "The TEMPO Collection",
+      "blurb": "Every piece in the drop. Oval logo, runner mark, four-point star.",
+      "image": "assets/lookbook/drop-01-lookbook.jpg",
+      "filter": "all"
+    }
+  ],
+  "looks": [
+    {
+      "id": "eclipse-set",
+      "name": "The Eclipse Set",
+      "blurb": "Matching women's set: the open-back Eclipse Crop with high-waisted Form Shorts.",
+      "items": [
+        [
+          "eclipse-crop",
+          "obsidian-black"
+        ],
+        [
+          "form-shorts",
+          "obsidian-black"
+        ]
+      ],
+      "image": "assets/lookbook/womens-front.jpg"
+    },
+    {
+      "id": "track-uniform",
+      "name": "The Track Uniform",
+      "blurb": "The Motion Jersey over the Catch Up Split Short, straight from the campaign.",
+      "items": [
+        [
+          "motion-jersey",
+          "obsidian-black"
+        ],
+        [
+          "catch-up-short",
+          "arctic-white"
+        ]
+      ],
+      "image": "assets/lookbook/mens-front.jpg"
+    },
+    {
+      "id": "night-run",
+      "name": "The Night Run",
+      "blurb": "All black: the Motion Jersey with the Stride 2-in-1 Short.",
+      "items": [
+        [
+          "motion-jersey",
+          "obsidian-black"
+        ],
+        [
+          "stride-short",
+          "obsidian-black"
+        ]
+      ],
+      "image": "assets/lookbook/mens-back.jpg"
+    }
+  ],
   "products": [
     {
-      "id": "pace-long-sleeve",
-      "name": "Pace Mesh Long Sleeve",
-      "drop": 1,
+      "id": "motion-jersey",
+      "name": "TEMPO Motion Jersey",
+      "price": 54.99,
       "status": "available",
-      "price": 58,
-      "color": "Black",
-      "category": "Top",
-      "garment": "top",
-      "images": [
-        "assets/products/long-sleeve-front.jpg",
-        "assets/products/long-sleeve-back.jpg"
+      "gender": "unisex",
+      "category": "Tops",
+      "collections": [
+        "mens-performance",
+        "womens-performance",
+        "the-tempo-collection"
       ],
+      "description": "A cropped raglan long sleeve with the oversized TEMPO oval across the chest, mesh-style side panels and the running mascot on the upper back.",
+      "details": [
+        "Oversized oval TEMPO chest logo",
+        "Raglan long sleeves for a full arm swing",
+        "Mesh-style side panels",
+        "Running mascot on the upper back",
+        "Woven branding patch at the lower front hem"
+      ],
+      "fit": "Relaxed and cropped. Take your usual size for the intended fit, or size down for a closer cut.",
       "sizes": [
         "XS",
         "S",
@@ -24,15 +141,6 @@
         "XL",
         "XXL"
       ],
-      "summary": "Cropped raglan long sleeve with breathable mesh side panels and the Tempo oval across the chest.",
-      "details": [
-        "Boxy, cropped body that sits at the waist",
-        "Raglan sleeves for a full arm swing",
-        "Mesh side panels for airflow",
-        "Tempo oval print on chest, runner mark on upper back",
-        "Ribbed crew collar"
-      ],
-      "fit": "Relaxed and cropped. Take your usual size for the intended fit, or size down for a closer cut.",
       "sizeChart": {
         "headers": [
           "Size",
@@ -79,24 +187,250 @@
           ]
         ]
       },
-      "modelImages": [
-        "assets/lookbook/mens-front.jpg",
-        "assets/lookbook/womens-back.jpg"
+      "colors": [
+        {
+          "id": "obsidian-black",
+          "name": "Obsidian Black",
+          "swatch": "#080808",
+          "front": "assets/garments/motion-jersey-black-front.webp",
+          "back": "assets/garments/motion-jersey-black-back.webp",
+          "stock": {
+            "XS": 6,
+            "S": 12,
+            "M": 14,
+            "L": 10,
+            "XL": 3,
+            "XXL": 2
+          }
+        },
+        {
+          "id": "arctic-white",
+          "name": "Arctic White",
+          "swatch": "#F4F4F4",
+          "front": "assets/garments/motion-jersey-white-front.webp",
+          "back": "assets/garments/motion-jersey-white-back.webp",
+          "stock": {
+            "XS": 4,
+            "S": 10,
+            "M": 12,
+            "L": 8,
+            "XL": 5,
+            "XXL": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "star-tank",
+      "name": "TEMPO Star Performance Tank",
+      "price": 34.99,
+      "status": "available",
+      "gender": "men",
+      "category": "Tops",
+      "collections": [
+        "mens-performance",
+        "the-tempo-collection"
+      ],
+      "description": "A sleeveless training tank with a small TEMPO oval on the chest and the signature four-point star running down the back.",
+      "details": [
+        "Sleeveless athletic silhouette",
+        "Small oval TEMPO chest logo",
+        "Large signature four-point star on the back",
+        "Ribbed crew neckline"
+      ],
+      "fit": "Regular fit through the body. True to size.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeChart": null,
+      "colors": [
+        {
+          "id": "obsidian-black",
+          "name": "Obsidian Black",
+          "swatch": "#080808",
+          "front": "assets/garments/star-tank-black-front.webp",
+          "back": "assets/garments/star-tank-black-back.webp",
+          "stock": {
+            "S": 8,
+            "M": 12,
+            "L": 12,
+            "XL": 6,
+            "XXL": 3
+          }
+        },
+        {
+          "id": "arctic-white",
+          "name": "Arctic White / Ice Blue",
+          "swatch": "linear-gradient(135deg,#F4F4F4 50%,#B9DDF5 50%)",
+          "front": "assets/garments/star-tank-white-front.webp",
+          "back": "assets/garments/star-tank-white-back.webp",
+          "stock": {
+            "S": 6,
+            "M": 9,
+            "L": 9,
+            "XL": 2,
+            "XXL": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "eclipse-crop",
+      "name": "TEMPO Eclipse Crop Top",
+      "price": 39.99,
+      "status": "available",
+      "gender": "women",
+      "category": "Tops",
+      "collections": [
+        "womens-performance",
+        "the-tempo-collection"
+      ],
+      "description": "A fitted short-sleeve crop with a scoop neckline, a small script TEMPO chest logo, a silver star at the lower front and an open back.",
+      "details": [
+        "Fitted, cropped silhouette",
+        "Short sleeves and scoop neckline",
+        "Small script TEMPO chest logo",
+        "Silver four-point star near the lower front",
+        "Open-back design"
+      ],
+      "fit": "Fitted. Take your usual size; size up for a softer fit.",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "sizeChart": null,
+      "colors": [
+        {
+          "id": "obsidian-black",
+          "name": "Obsidian Black",
+          "swatch": "#080808",
+          "front": "assets/garments/eclipse-crop-black-front.webp",
+          "back": "assets/garments/eclipse-crop-black-back.webp",
+          "stock": {
+            "XS": 8,
+            "S": 12,
+            "M": 10,
+            "L": 6,
+            "XL": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "form-shorts",
+      "name": "TEMPO Form Shorts",
+      "price": 34.99,
+      "status": "available",
+      "gender": "women",
+      "category": "Bottoms",
+      "collections": [
+        "womens-performance",
+        "the-tempo-collection"
+      ],
+      "description": "High-waisted athletic shorts with a wide ribbed waistband and a minimal four-point star on the rear waistband.",
+      "details": [
+        "High-waisted athletic silhouette",
+        "Wide ribbed waistband",
+        "Minimal star branding on the rear waistband"
+      ],
+      "fit": "Close, second-skin fit. True to size.",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "sizeChart": null,
+      "colors": [
+        {
+          "id": "obsidian-black",
+          "name": "Obsidian Black",
+          "swatch": "#080808",
+          "front": "assets/garments/form-shorts-black-front.webp",
+          "back": "assets/garments/form-shorts-black-back.webp",
+          "stock": {
+            "XS": 7,
+            "S": 12,
+            "M": 12,
+            "L": 5,
+            "XL": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "stride-short",
+      "name": "TEMPO Stride 2-in-1 Short",
+      "price": 44.99,
+      "status": "available",
+      "gender": "men",
+      "category": "Bottoms",
+      "collections": [
+        "mens-performance",
+        "the-tempo-collection"
+      ],
+      "description": "A layered 2-in-1 running short with split side hems, a white drawcord, the running mascot and a vertical TEMPO wordmark on the legs, and a zip pocket at the back waistband.",
+      "details": [
+        "2-in-1 construction with an inner layer",
+        "Split side hems",
+        "Elastic waistband with white drawcord",
+        "Running mascot and vertical TEMPO wordmark on the front legs",
+        "Zip pocket at the back waistband"
+      ],
+      "fit": "Regular fit through the hip. True to size.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeChart": null,
+      "colors": [
+        {
+          "id": "obsidian-black",
+          "name": "Obsidian Black",
+          "swatch": "#080808",
+          "front": "assets/garments/stride-short-black-front.webp",
+          "back": "assets/garments/stride-short-black-back.webp",
+          "stock": {
+            "S": 8,
+            "M": 12,
+            "L": 12,
+            "XL": 6,
+            "XXL": 3
+          }
+        }
       ]
     },
     {
       "id": "catch-up-short",
-      "name": "Catch Up Split Short",
-      "drop": 1,
-      "status": "available",
+      "name": "TEMPO Catch Up Split Short",
       "price": 48,
-      "color": "White",
-      "category": "Bottom",
-      "garment": "bottom",
-      "images": [
-        "assets/products/shorts-front.jpg",
-        "assets/products/shorts-back.jpg"
+      "status": "available",
+      "gender": "men",
+      "category": "Bottoms",
+      "collections": [
+        "mens-performance",
+        "the-tempo-collection"
       ],
+      "description": "A 5\" split-hem running short with mesh leg panels and a back zip pocket printed \"Catch Up / Find your rhythm\".",
+      "details": [
+        "5\" inseam with split side hem",
+        "Mesh panels on both legs",
+        "Back zip pocket with \"Catch Up / Find your rhythm\" print",
+        "Elastic waist with drawcord",
+        "Runner mark and TEMPO wordmark on the legs"
+      ],
+      "fit": "Regular fit through the hip with an easy, open leg. True to size.",
       "sizes": [
         "XS",
         "S",
@@ -105,15 +439,6 @@
         "XL",
         "XXL"
       ],
-      "summary": "Lightweight split-hem running short with mesh panels and a zip pocket that says Catch Up.",
-      "details": [
-        "5\" inseam with split side hem",
-        "Mesh panels on both legs",
-        "Back zip pocket with \"Catch Up / Find your rhythm\" print",
-        "Elastic waist with drawcord",
-        "Runner mark and Tempo wordmark on the legs"
-      ],
-      "fit": "Regular fit through the hip with an easy, open leg. True to size.",
       "sizeChart": {
         "headers": [
           "Size",
@@ -160,43 +485,23 @@
           ]
         ]
       },
-      "modelImages": [
-        "assets/lookbook/womens-front.jpg",
-        "assets/lookbook/mens-back.jpg"
+      "colors": [
+        {
+          "id": "arctic-white",
+          "name": "Arctic White",
+          "swatch": "#F4F4F4",
+          "front": "assets/garments/split-short-white-front.webp",
+          "back": "assets/garments/split-short-white-back.webp",
+          "stock": {
+            "XS": 4,
+            "S": 10,
+            "M": 12,
+            "L": 10,
+            "XL": 4,
+            "XXL": 2
+          }
+        }
       ]
-    },
-    {
-      "id": "oval-tee",
-      "name": "Oval Tee",
-      "drop": 2,
-      "status": "soon",
-      "price": 38,
-      "color": "Black / White",
-      "category": "Top",
-      "images": [],
-      "summary": "Heavyweight everyday tee with the Tempo oval."
-    },
-    {
-      "id": "rhythm-half-zip",
-      "name": "Rhythm Half-Zip",
-      "drop": 2,
-      "status": "soon",
-      "price": 78,
-      "color": "Black",
-      "category": "Layer",
-      "images": [],
-      "summary": "A cold-morning layer for the first mile."
-    },
-    {
-      "id": "catch-up-cap",
-      "name": "Catch Up Cap",
-      "drop": 2,
-      "status": "soon",
-      "price": 32,
-      "color": "White",
-      "category": "Accessory",
-      "images": [],
-      "summary": "Five-panel running cap with the runner mark."
     }
   ]
 }

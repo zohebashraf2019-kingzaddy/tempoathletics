@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact | TEMPO</title>
+  <meta name="description" content="Get in touch with TEMPO.">
+  <meta name="theme-color" content="#ffffff">
+  
+  <meta property="og:site_name" content="TEMPO">
+  <meta property="og:title" content="Contact | TEMPO">
+  <meta property="og:description" content="Get in touch with TEMPO.">
+  <meta property="og:image" content="assets/lookbook/drop-01-lookbook.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logos/tempo-runner-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..100,700..900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<main id="main" class="page"><div class="wrap">
+  <header class="page-head"><h1 class="display">Contact</h1></header>
+  <div class="prose"><p class="lede">Questions about sizing, an order or a collaboration? Send us a note and we'll get back to you within 1–2 business days.</p>
+<p>Email: <a href="mailto:hello@tempoathletics.com">hello@tempoathletics.com</a></p></div>
+<form class="form-grid" style="margin-top:30px" data-contact novalidate>
+  <div class="field"><label for="cn">Name</label><input id="cn" name="name" autocomplete="name" required></div>
+  <div class="field"><label for="ce">Email</label><input id="ce" name="email" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="co">Order number (optional)</label><input id="co" name="order"></div>
+  <div class="field"><label for="cm">Message</label><textarea id="cm" name="message" required></textarea></div>
+  <button class="btn" type="submit">Send message</button><p class="err" data-cerr role="alert"></p>
+</form>
+<script>
+document.querySelector("[data-contact]").addEventListener("submit", (e) => {
+  e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+  if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || !d.message) { document.querySelector("[data-cerr]").textContent = "Add your name, a valid email and a message."; return; }
+  location.href = "mailto:hello@tempoathletics.com?subject=" + encodeURIComponent("TEMPO enquiry" + (d.order ? " — order " + d.order : "")) + "&body=" + encodeURIComponent(d.message + "\n\n" + d.name + " (" + d.email + ")");
+});
+</script>
+</div></main>
+<script src="js/app.js"></script>
+</body>
+</html>

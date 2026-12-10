@@ -5,6 +5,7 @@
 // Setup: in Vercel > Project > Settings > Environment Variables add
 //   STRIPE_SECRET_KEY = sk_test_... (use sk_live_... when you go live)
 // Without it, this returns { demo: true } and the site runs a test checkout.
+// Optional: STRIPE_AUTOMATIC_TAX=1 once Stripe Tax is set up.
 
 const catalog = require("../data/products.json");
 
@@ -31,15 +32,18 @@ module.exports = async (req, res) => {
   let subtotal = 0;
   for (const it of items.slice(0, 30)) {
     const p = catalog.products.find((x) => x.id === it.id && x.status === "available");
+    const color = p && p.colors.find((c) => c.id === it.color);
     const qty = Math.max(1, Math.min(10, parseInt(it.qty, 10) || 0));
-    if (!p || !p.sizes.includes(it.size)) return res.status(400).json({ error: "Your cart has an item that's no longer available." });
+    if (!p || !color || !p.sizes.includes(it.size)) return res.status(400).json({ error: "Your bag has an item that's no longer available." });
+    const stock = color.stock ? Number(color.stock[it.size] || 0) : 10;
+    if (stock < qty) return res.status(409).json({ error: `${p.name} (${color.name}, ${it.size}) only has ${stock} left.` });
     subtotal += p.price * qty;
     line_items.push({
       quantity: qty,
       price_data: {
         currency: catalog.currency,
         unit_amount: Math.round(p.price * 100),
-        product_data: { name: `${p.name} (${it.size})`, metadata: { product_id: p.id, size: it.size } },
+        product_data: { name: `${p.name} — ${color.name} / ${it.size}`, metadata: { product_id: p.id, color: color.id, size: it.size } },
       },
     });
   }
@@ -63,6 +67,10 @@ module.exports = async (req, res) => {
         },
       },
     },
+    // Discount codes: create Promotion Codes in the Stripe dashboard; customers enter them on the payment page.
+    allow_promotion_codes: "true",
+    // Sales tax: turn on Stripe Tax in the dashboard, then set STRIPE_AUTOMATIC_TAX=1 in Vercel.
+    automatic_tax: process.env.STRIPE_AUTOMATIC_TAX === "1" ? { enabled: "true" } : undefined,
     metadata: { customer_name: `${customer.first || ""} ${customer.last || ""}`.trim() },
   };
   params.line_items = Object.fromEntries(line_items.map((li, i) => [i, li]));

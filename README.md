@@ -1,39 +1,49 @@
-# TempoAthletics
+# TEMPO — interactive athleticwear storefront
 
-Brand site and online store for TempoAthletics. Static HTML/CSS/JS with one Vercel serverless function for Stripe checkout.
+Static HTML/CSS/JS on Vercel, with serverless functions for Stripe Checkout, the sitemap and robots.txt. No build step.
+
+## The experience
+1. The homepage opens on **The TEMPO Rack**: the logo loads, a metal rail slides in and each garment drops onto it and settles.
+2. Hover a garment (or swipe on mobile) and it turns to face you, with name and price underneath.
+3. Click/tap it and it flies to the center of the screen while the rack blurs: front/back view toggle, color, size, quantity, Add to Bag, Buy Now, size guide, related pieces, Back to Rack. The URL updates (`index.html?p=motion-jersey&c=arctic-white`), so the browser Back button and shared links work.
+4. Add to Bag animates into the bag icon and opens the slide-out bag. Checkout hands off to Stripe.
+
+Garments are 2.5D: transparent front/back product cutouts in `assets/garments/` turned with CSS 3D transforms. No side views are invented. To upgrade to true multi-angle shots later, add images and wire them into `js/pdp.js`.
 
 ## Pages
-- `index.html` — hero, Drop 01, fit room, brand story, Drop 02 signup
-- `product.html?id=<product-id>` — product page with size picker, size chart, add to cart
-- `checkout.html` — shipping form + order summary, hands off to Stripe Checkout
-- `success.html` — order confirmation
+`index.html` (rack + campaign, collections, featured, brand statement, shop the look, community, newsletter) · `shop.html` (`?c=men` / `?c=women`) · `collections.html` · `product.html?id=…&c=…` · `checkout.html` · `success.html` · `about.html` · `contact.html` · `size-guide.html` · `faq.html` · `shipping-returns.html` · `track.html` · `account.html` · `privacy.html` · `terms.html`
 
-Brand story and vision copy: see `BRAND.md`.
+## Editing products (the product management file)
+Everything lives in `data/products.json`:
+- `products[]`: name, price, description, details, fit, sizes, optional `sizeChart`, and `colors[]` with `front`/`back` images and per-size `stock` (0 = sold out, 1–3 shows "Only X left").
+- `rack`: which product/color hangs on the rack, in order.
+- `collections` and `looks` (Shop the Look sets).
+- `freeShippingThreshold`, `flatShipping`, `lowStockAt`.
 
-## Adding or editing products
-Everything lives in `data/products.json`. To add a new piece:
-1. Put photos in `assets/products/` (front + back works best).
-2. Add an entry with `"status": "available"` (or `"soon"` to show it as a teaser).
-3. Prices in the JSON are what Stripe charges — the server reads them directly, the browser can't change them.
+New garment photos: export front and back on a transparent background as 1000×1000 WebP, with the garment's top edge about 60px from the top. Also add a 500×500 `-sm.webp` copy.
 
-Shipping rules (`freeShippingThreshold`, `flatShipping`) are at the top of the same file.
+**Before launch, the brand owner must approve:** every price, the stock numbers (currently demo values), size charts (only the Motion Jersey and Catch Up Short have measurements), the Stride 2-in-1 Short name and price, and the Shipping/Returns, Privacy and Terms copy (marked as drafts/templates).
 
 ## Payments (Stripe)
-1. Create a Stripe account and copy the secret key.
-2. In Vercel: Project > Settings > Environment Variables, add `STRIPE_SECRET_KEY` (`sk_test_...` to test, `sk_live_...` to go live).
-3. Optional: `SITE_URL=https://yourdomain.com`.
-4. Redeploy.
+1. In Vercel → Project → Settings → Environment Variables, add `STRIPE_SECRET_KEY` (`sk_test_…` to test, `sk_live_…` to go live). Optional: `SITE_URL=https://yourdomain.com`.
+2. **Discount codes**: create Promotion Codes in the Stripe dashboard. Customers enter them on the Stripe payment page.
+3. **Sales tax**: turn on Stripe Tax, then add `STRIPE_AUTOMATIC_TAX=1`.
+4. Redeploy. Card details are only ever entered on Stripe's page; the site never touches them.
 
-Until the key is set, checkout runs in test mode: the order goes through to the confirmation page and no card is charged.
+Until the key is set, checkout runs in test mode (goes to the confirmation page, nothing is charged). The server re-reads prices and stock from `products.json`, so customers can't change what they pay.
 
-## Fit room
-Model photos live in `assets/lookbook/` (full campaign image plus men's/women's front and back crops). Swap in new photoshoot images with the same file names, or add `modelImages` to a product in `data/products.json` to show on-model shots on its product page.
+## Not yet connected (needs an external service)
+- **Live inventory**: stock is read from the JSON but not decremented after a sale. Update it by hand, or move the catalog to Shopify (Storefront API) when volume grows.
+- **Newsletter and back-in-stock emails**: signups are saved only in the visitor's browser. Connect Klaviyo/Mailchimp in `Tempo.subscribe()` in `js/app.js`.
+- **Customer accounts and order tracking**: the pages explain that checkout is guest-only and that tracking comes by email. The forms open an email to the store.
+- **Order confirmation emails**: turn on email receipts in Stripe → Settings → Customer emails.
+- **Analytics**: add your GA4 ID and Meta Pixel ID to `CONFIG` at the top of `js/app.js`. They load only after the visitor accepts the cookie banner.
 
-## Newsletter
-The Drop 02 signup currently saves to the visitor's browser only. Connect it to Mailchimp, Klaviyo or similar before launch.
+## SEO
+Per-page titles and descriptions, Open Graph tags, Product structured data on product pages, `/sitemap.xml` and `/robots.txt` (generated by `api/sitemap.js` and `api/robots.js` from the catalog).
 
 ## Run locally
 ```
 python3 -m http.server 8000
 ```
-Open http://localhost:8000. (The `/api/checkout` function only runs on Vercel or with `vercel dev`.)
+Open http://localhost:8000. The `/api/*` functions only run on Vercel or with `vercel dev`.

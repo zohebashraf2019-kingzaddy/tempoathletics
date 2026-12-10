@@ -2,20 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Checkout | TempoAthletics</title>
-  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Checkout | TEMPO</title>
+  <meta name="description" content="Secure checkout.">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
+  <meta property="og:site_name" content="TEMPO">
+  <meta property="og:title" content="Checkout | TEMPO">
+  <meta property="og:description" content="Secure checkout.">
+  <meta property="og:image" content="assets/lookbook/drop-01-lookbook.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/logos/tempo-runner-black.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..100,700..900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="checkout" data-no-footer>
-<main class="checkout">
+<main id="main" class="page">
   <div class="wrap">
-    <h1 class="display" style="font-size:clamp(40px,6vw,72px);margin-bottom:40px">Checkout</h1>
+    <div class="steps"><span>Bag</span>→<b>Details</b>→<span>Secure payment</span>→<span>Confirmation</span></div>
+    <h1 class="display" style="font-size:clamp(56px,8vw,110px);margin-bottom:40px">Checkout</h1>
     <div class="checkout-grid" data-checkout>
       <form data-form novalidate>
         <fieldset class="fs">
@@ -44,12 +51,12 @@
             <select id="country" name="country" autocomplete="country"><option value="US">United States</option></select>
           </div>
         </fieldset>
-        <button class="btn btn-solid-dark btn-block" type="submit" data-pay>Continue to payment</button>
+        <button class="btn btn-block" type="submit" data-pay>Continue to payment</button>
         <p class="err" data-form-err role="alert"></p>
-        <p class="secure-note">Payment is handled on Stripe's secure checkout page. TempoAthletics never sees or stores your card number.</p>
+        <p class="secure-note">Payment is handled on Stripe's secure checkout page. TEMPO never sees or stores your card number. Discount codes and sales tax are applied on the payment page.</p>
       </form>
       <aside class="summary-card" aria-label="Order summary">
-        <h2 class="display" style="font-size:24px;margin-bottom:8px">Your order</h2>
+        <h2 class="h2" style="font-size:24px;margin-bottom:8px">Your order</h2>
         <div data-summary></div>
       </aside>
     </div>
@@ -61,14 +68,14 @@
 (function () {
   const form = document.querySelector("[data-form]");
   function renderSummary() {
-    const items = Tempo.readCart();
+    const items = Tempo.readBag();
     const box = document.querySelector("[data-summary]");
     if (!items.length) {
       document.querySelector("[data-checkout]").innerHTML = `
         <div class="empty" style="grid-column:1/-1">
           <img src="assets/logos/tempo-runner-black.png" alt="">
-          <p><strong>Your cart is empty.</strong></p>
-          <a class="btn btn-solid-dark" href="index.html#drop">Shop Drop 01</a>
+          <p><strong>Your bag is empty.</strong></p>
+          <a class="btn" href="index.html">Back to the rack</a>
         </div>`;
       return;
     }
@@ -82,7 +89,7 @@
       </div>`;
   }
   document.addEventListener("catalog:ready", renderSummary);
-  document.addEventListener("cart:change", renderSummary);
+  document.addEventListener("bag:change", renderSummary);
 
   const rules = {
     email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter an email like name@example.com.",
@@ -111,7 +118,7 @@
     const btn = form.querySelector("[data-pay]");
     const formErr = document.querySelector("[data-form-err]");
     btn.disabled = true; btn.textContent = "Opening secure payment…"; formErr.textContent = "";
-    const order = { items: Tempo.readCart(), customer: data };
+    const order = { items: Tempo.readBag(), customer: data };
     try {
       const res = await fetch("api/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order),
