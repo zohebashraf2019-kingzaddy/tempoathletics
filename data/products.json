@@ -18,6 +18,10 @@
       "obsidian-black"
     ],
     [
+      "form-shorts",
+      "ice-blue"
+    ],
+    [
       "motion-jersey",
       "arctic-white"
     ],
@@ -30,8 +34,16 @@
       "obsidian-black"
     ],
     [
+      "eclipse-crop",
+      "arctic-white"
+    ],
+    [
       "stride-short",
       "obsidian-black"
+    ],
+    [
+      "stride-short",
+      "arctic-white"
     ],
     [
       "catch-up-short",
@@ -289,7 +301,7 @@
         "womens-performance",
         "the-tempo-collection"
       ],
-      "description": "A fitted short-sleeve crop with a scoop neckline, a small script TEMPO chest logo, a silver star at the lower front and an open back.",
+      "description": "A fitted short-sleeve crop with a scoop neckline, a small script TEMPO chest logo, a four-point star at the lower front, a woven sleeve patch and an open back.",
       "details": [
         "Fitted, cropped silhouette",
         "Short sleeves and scoop neckline",
@@ -316,6 +328,20 @@
           "stock": {
             "XS": 8,
             "S": 12,
+            "M": 10,
+            "L": 6,
+            "XL": 2
+          }
+        },
+        {
+          "id": "arctic-white",
+          "name": "Arctic White / Ice Blue",
+          "swatch": "linear-gradient(135deg,#F4F4F4 50%,#B9DDF5 50%)",
+          "front": "assets/garments/eclipse-crop-white-front.webp",
+          "back": "assets/garments/eclipse-crop-white-back.webp",
+          "stock": {
+            "XS": 6,
+            "S": 10,
             "M": 10,
             "L": 6,
             "XL": 2
@@ -363,6 +389,20 @@
             "L": 5,
             "XL": 1
           }
+        },
+        {
+          "id": "ice-blue",
+          "name": "Ice Blue",
+          "swatch": "#B9DDF5",
+          "front": "assets/garments/form-shorts-blue-front.webp",
+          "back": "assets/garments/form-shorts-blue-back.webp",
+          "stock": {
+            "XS": 6,
+            "S": 10,
+            "M": 10,
+            "L": 6,
+            "XL": 2
+          }
         }
       ]
     },
@@ -377,11 +417,11 @@
         "mens-performance",
         "the-tempo-collection"
       ],
-      "description": "A layered 2-in-1 running short with split side hems, a white drawcord, the running mascot and a vertical TEMPO wordmark on the legs, and a zip pocket at the back waistband.",
+      "description": "A layered 2-in-1 running short with split side hems, a contrast drawcord, the running mascot and a vertical TEMPO wordmark on the legs, and a zip pocket at the back waistband.",
       "details": [
         "2-in-1 construction with an inner layer",
         "Split side hems",
-        "Elastic waistband with white drawcord",
+        "Elastic waistband with contrast drawcord",
         "Running mascot and vertical TEMPO wordmark on the front legs",
         "Zip pocket at the back waistband"
       ],
@@ -407,6 +447,20 @@
             "L": 12,
             "XL": 6,
             "XXL": 3
+          }
+        },
+        {
+          "id": "arctic-white",
+          "name": "Arctic White",
+          "swatch": "#F4F4F4",
+          "front": "assets/garments/stride-short-white-front.webp",
+          "back": "assets/garments/stride-short-white-back.webp",
+          "stock": {
+            "S": 6,
+            "M": 10,
+            "L": 10,
+            "XL": 5,
+            "XXL": 2
           }
         }
       ]

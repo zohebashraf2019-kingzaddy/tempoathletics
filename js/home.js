@@ -27,7 +27,7 @@
       const total = parts.reduce((s, x) => s + x.p.price, 0);
       return `
       <article class="look reveal" data-look="${l.id}">
-        <div class="look-photo"><img src="${l.image}" alt="${T.esc(l.name)}" loading="lazy"></div>
+        <div class="look-photo" style="--img:url('${l.image}')"><img src="${l.image}" alt="${T.esc(l.name)}" loading="lazy"></div>
         <div class="look-body">
           <span class="eyebrow">Shop the look</span>
           <h3 class="display" style="font-size:clamp(44px,5vw,72px);margin-top:10px">${T.esc(l.name)}</h3>
