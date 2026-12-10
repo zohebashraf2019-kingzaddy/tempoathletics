@@ -137,11 +137,12 @@ body.locked { overflow: hidden; }
   perspective: 1600px; perspective-origin: 50% 20%;
 }
 .rack-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1.2s var(--ease); }
+.rack-tilt.live { transition: none; }
 .g {
   --w: clamp(180px, min(26vw, calc(100svh - var(--nav-h) - 6vh - 250px)), 420px);
   position: absolute; left: 50%; top: 0; width: var(--w); margin-left: calc(var(--w) / -2);
   transform-origin: 50% 0; transform-style: preserve-3d;
-  transition: transform .85s var(--ease), opacity .4s;
+  transition: transform .5s cubic-bezier(.2,.9,.25,1.08), opacity .4s; will-change: transform;
   border: 0; background: none; padding: 0; text-align: center; -webkit-tap-highlight-color: transparent;
 }
 .g:focus-visible { outline: none; }
@@ -156,6 +157,9 @@ body.locked { overflow: hidden; }
 .hanger { width: 72%; margin: 0 auto -11%; position: relative; z-index: 2; display: block; }
 .hanger svg { width: 100%; height: auto; display: block; overflow: visible; }
 .g-img { width: 100%; aspect-ratio: 1; position: relative; }
+.rack .g-img img { filter: none; }
+.rack .g-img::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 2%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.16), rgba(0,0,0,0)); z-index: -1; }
+.rack .g-swing { will-change: transform; }
 .g-img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 22px rgba(0,0,0,.18)) drop-shadow(0 4px 5px rgba(0,0,0,.12)); pointer-events: none; user-select: none; }
 .g-cap {
   margin-top: 8px; position: relative; z-index: 5; background: rgba(255,255,255,.94); padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.08); display: inline-flex; flex-direction: column; gap: 4px; align-items: center;

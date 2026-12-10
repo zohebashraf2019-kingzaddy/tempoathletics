@@ -81,8 +81,44 @@
     clearTimeout(hoverTimer);
     hoverTimer = setTimeout(() => {
       if (i === active || mqMobile.matches) return;
-      active = i; layoutDesktop(); nudge(i);
-    }, i === -1 ? 120 : 40);
+      const prev = active; active = i; layoutDesktop(); push(prev, i);
+    }, i === -1 ? 140 : 0);
+  }
+
+  // ---------- Hanger physics (desktop) ----------
+  // Each garment is a damped pendulum hanging from its hook. The cursor brushing past
+  // and pieces sliding along the rail give it a push; it swings and settles like real clothes.
+  const sw = [];          // [{ a: angle (deg), v: velocity }]
+  let swRaf = 0, swLast = 0;
+  function kick(i, dv) {
+    if (T.reduced || !items[i]) return;
+    const s = sw[i] || (sw[i] = { a: 0, v: 0 });
+    s.v = Math.max(-260, Math.min(260, s.v + dv));
+    if (!swRaf) { swLast = performance.now(); swRaf = requestAnimationFrame(stepSwing); }
+  }
+  function stepSwing(t) {
+    const dt = Math.min(0.033, (t - swLast) / 1000); swLast = t;
+    let energy = 0;
+    items.forEach((it, i) => {
+      const s = sw[i]; if (!s) return;
+      s.v += (-90 * s.a - 5.5 * s.v) * dt;   // stiffness, damping
+      s.a = Math.max(-14, Math.min(14, s.a + s.v * dt));
+      energy += Math.abs(s.a) + Math.abs(s.v) * 0.05;
+      const el = it.sw || (it.sw = it.el.querySelector(".g-swing"));
+      el.style.transform = Math.abs(s.a) < 0.02 && Math.abs(s.v) < 0.05 ? "" : `rotate(${s.a.toFixed(2)}deg)`;
+    });
+    swRaf = energy > 0.05 ? requestAnimationFrame(stepSwing) : 0;
+  }
+  // Pieces that slide along the rail when the selection changes swing against the motion.
+  function push(prev, next) {
+    if (next < 0 && prev < 0) return;
+    items.forEach((_, i) => {
+      if (i === next) return kick(i, prev >= 0 ? (next > prev ? -40 : 40) : 30);
+      const pivot = next >= 0 ? next : prev;
+      const dir = Math.sign(i - pivot) || 1;
+      const near = Math.max(0, 1 - (Math.abs(i - pivot) - 1) * 0.35);
+      kick(i, (next >= 0 ? dir : -dir) * 55 * near);
+    });
   }
 
   // ---------- Intro: logo, rail, garments drop ----------
@@ -258,12 +294,33 @@
 
     // Rack drifts gently with the cursor
     if (fine && !T.reduced) {
+      let tx = 0, ty = 0, cx = 0, cy = 0, tiltRaf = 0, lastX = null, lastT = 0;
+      const tiltStep = () => {
+        cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
+        tilt.style.transform = `rotateY(${(cx * 5).toFixed(3)}deg) rotateX(${(-cy * 2).toFixed(3)}deg) translateX(${(-cx * 18).toFixed(2)}px)`;
+        tiltRaf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tiltStep) : 0;
+      };
       room.addEventListener("pointermove", (e) => {
-        if (mqMobile.matches || opened >= 0) return;
-        const mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
-        tilt.style.transform = `rotateY(${mx * 5}deg) rotateX(${-my * 2}deg) translateX(${-mx * 18}px)`;
+        if (mqMobile.matches || opened >= 0 || !ready) return;
+        tilt.classList.add("live");
+        tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(tiltStep);
+        // brushing past a hanging piece gives it a push in the cursor's direction
+        const now = performance.now();
+        if (lastX !== null && now - lastT < 80) {
+          const vx = (e.clientX - lastX) / Math.max(8, now - lastT); // px per ms
+          if (Math.abs(vx) > 0.15) {
+            items.forEach((it, i) => {
+              const r = it.el.getBoundingClientRect();
+              if (e.clientY < r.top || e.clientY > r.bottom) return;
+              const d = Math.abs(e.clientX - (r.left + r.width / 2)) / (r.width * 0.5);
+              if (d < 1) kick(i, -vx * 34 * (1 - d));
+            });
+          }
+        }
+        lastX = e.clientX; lastT = now;
       });
-      room.addEventListener("pointerleave", () => (tilt.style.transform = ""));
+      room.addEventListener("pointerleave", () => { tx = 0; ty = 0; lastX = null; if (!tiltRaf) tiltRaf = requestAnimationFrame(tiltStep); });
     }
 
     const onMQ = () => {
