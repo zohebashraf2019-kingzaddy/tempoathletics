@@ -39,12 +39,13 @@
       let x = (i - (n - 1) / 2) * S;
       let rot = -62, scale = 1, z = 0;
       if (active >= 0) {
-        if (i === active) { rot = 0; scale = 1.1; z = 80; }
+        if (i === active) { rot = 0; scale = 1.04; z = 80; }
         else x += Math.sign(i - active) * W * (Math.abs(i - active) === 1 ? 0.5 : 0.44);
       }
       it.el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
       it.el.classList.toggle("active", i === active);
     });
+    const room = $("[data-showroom]"); if (room) room.classList.toggle("has-active", active >= 0);
   }
 
   // ---------- Mobile layout (swipe) ----------
